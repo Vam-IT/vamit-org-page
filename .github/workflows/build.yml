@@ -1,0 +1,25 @@
+name: Build
+
+# Cloudflare Pages (project vamit-org-page) builds and deploys the site with the same commands.
+# This checks that every file the build copies exists.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare site
+        run: |
+          mkdir -p dist
+          cp *.html favicon.ico apple-touch-icon.png icon-192.png icon-512.png site.webmanifest sitemap.xml robots.txt dist/
+          cp -r css fonts assets js en go dist/
+      - name: Minify CSS
+        run: npx --yes clean-css-cli@5.6.3 css/styles.css -o dist/css/styles.css

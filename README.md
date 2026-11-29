@@ -1,6 +1,6 @@
 # vamit-org-page
 
-Static website for VAMIT UG, deployed to GitHub Pages at https://vam-it.com.
+Static website for VAMIT UG, deployed with Cloudflare Pages (project `vamit-org-page`) at https://vam-it.com.
 
 ## Pages
 
@@ -27,8 +27,7 @@ aktiver Zustimmung nachgeladen wird (`js/vendor/`, `js/analytics.js`) — Detail
 - Das Repository ist öffentlich: keine internen Dokumente committen, auch nicht auf Branches.
 - Neue Dateien im Wurzelverzeichnis werden nur veröffentlicht, wenn der Workflow sie kopiert.
 
-## Deploying to GitHub Pages
+## Deploying
 
-1. Push the repository to GitHub.
-2. In **Settings → Pages**, set the source to **GitHub Actions**.
-3. The workflow in `.github/workflows/pages.yml` publishes the site.
+Cloudflare Pages builds every push to `main` and gives pull requests a preview URL. Its build command matches
+`.github/workflows/build.yml`, which only checks the build: new files in the root directory need to be added to both.
