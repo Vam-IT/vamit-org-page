@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orefy – Take control of your cloud | VAMIT</title>
+  <meta name="description" content="Orefy by VAMIT shows what runs in your cloud, brings order to it, uncovers security gaps and makes compliance evidence easier. Available from Q1 2027." />
+  <link rel="canonical" href="https://vam-it.com/en/orefy.html" />
+  <link rel="alternate" hreflang="de" href="https://vam-it.com/orefy.html" />
+  <link rel="alternate" hreflang="en" href="https://vam-it.com/en/orefy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://vam-it.com/orefy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VAMIT" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://vam-it.com/en/orefy.html" />
+  <meta property="og:title" content="Orefy – Take control of your cloud | VAMIT" />
+  <meta property="og:description" content="Orefy by VAMIT shows what runs in your cloud, brings order to it, uncovers security gaps and makes compliance evidence easier. Available from Q1 2027." />
+  <meta property="og:image" content="https://vam-it.com/assets/og-en.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+  <link rel="icon" href="/icon-192.png?v=2" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0D1421" />
+  <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../css/styles.css?v=24" />
+  <script defer src="/js/lang.js"></script>
+  <script defer src="/js/consent.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="./">
+      <img class="logo-mark" src="../assets/logo-mark.png" alt="" width="44" height="30" />
+      <span class="logo-word">VAM<span class="accent">IT</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="./#services">Services</a></li>
+      <li><a href="orefy.html" aria-current="page">Orefy</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="nav-lang" href="../orefy.html" lang="de" hreflang="de">DE</a></li>
+    </ul>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+  <!-- OREFY -->
+  <div class="section-wrap section-wrap--dark section-wrap--page" id="orefy">
+    <div class="section-inner">
+      <p class="section-label">New from VAMIT</p>
+      <div class="split">
+        <div>
+          <img class="orefy-logo" src="../assets/orefy-logo-dark.svg" alt="Orefy" width="189" height="56" />
+          <span class="tag orefy-tag">Available from Q1 2027</span>
+          <h1 class="orefy-title">Take <strong>control of your cloud.</strong></h1>
+          <p class="section-intro">
+            Orefy shows what runs in your cloud and brings order to it. Along the way it checks that nothing changes in your running operations. Every change is documented and traceable, which makes audits and evidence easier, for example for ISO&nbsp;27001 or NIS2.
+          </p>
+          <div class="hero-actions orefy-actions">
+            <a href="mailto:info@orefy.cloud?subject=Orefy%20Early%20Access" class="btn btn-orefy">Request early access</a>
+            <a href="https://orefy.cloud/" target="_blank" rel="noopener" class="btn btn-ghost">Visit orefy.cloud <svg class="icon-ext" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <p class="orefy-mail">Or write to <a href="mailto:info@orefy.cloud?subject=Orefy%20Early%20Access">info@orefy.cloud</a></p>
+        </div>
+
+        <!-- Product preview in HTML, so it stays sharp and readable on phones. Modeled on the demo on orefy.cloud. -->
+        <figure class="product-shot">
+          <div class="product-window" role="img" aria-label="Example view of Orefy: the existing cloud environment is described cleanly, and the check reports no difference.">
+            <div class="product-bar"><i></i><i></i><i></i><span>orefy · prod-eu</span></div>
+            <div class="product-panes">
+              <div class="product-pane">
+                <p class="product-head">Live environment</p>
+                <ul class="product-resources">
+                <li>vpc-0a3f91c2</li>
+                <li>subnet-private-a</li>
+                <li>prod-orders-db</li>
+                <li>alb-checkout</li>
+                <li>ecs-cluster-core</li>
+                <li>s3-media-uploads</li>
+                </ul>
+              </div>
+              <div class="product-pane">
+                <p class="product-head product-head--refined">Cleanly described</p>
+<pre class="product-code"><b>module</b> "network" {
+  source = <em>"./modules/network"</em>
+  cidr   = <em>"10.20.0.0/16"</em>
+  azs    = local.azs
+}
+
+<small># plan: 0 to add, 0 to change</small></pre>
+              </div>
+            </div>
+            <div class="product-status"><span class="product-progress"></span>Checked · nothing has changed</div>
+          </div>
+          <figcaption>Example view with demo data</figcaption>
+        </figure>
+      </div>
+
+      <ul class="check-list orefy-features">
+        <li><strong>Overview:</strong> you see what runs in your cloud</li>
+        <li><strong>Order:</strong> what was built by hand becomes a clean, traceable description</li>
+        <li><strong>A safe process:</strong> Orefy checks that nothing changed along the way</li>
+        <li><strong>Protection and proof:</strong> security and compliance gaps are uncovered, changes are traceable for audits</li>
+        <li><strong>Freedom:</strong> your next move is prepared, including European clouds</li>
+      </ul>
+    </div>
+  </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <img class="logo-mark" src="../assets/logo-mark.png" alt="" width="50" height="34" />
+          <span class="logo-word">VAM<span class="accent">IT</span></span>
+        </div>
+        <p class="footer-tagline">IT infrastructure and AI integration for your business.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="./#services">Services</a></li>
+          <li><a href="orefy.html">Orefy</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="../orefy.html" lang="de" hreflang="de">Deutsche Seite</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:info@vam-it.com">info@vam-it.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 VAMIT UG (haftungsbeschränkt) · All rights reserved</span>
+      <a href="../impressum.html">Legal notice (German)</a>
+      <a href="../datenschutz.html">Privacy (German)</a>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script defer src="/js/conversions.js"></script>
+</body>
+</html>

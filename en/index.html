@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VAMIT – Cloud Infrastructure on AWS</title>
-  <meta name="description" content="VAMIT UG: cloud infrastructure on AWS for growing companies." />
+  <title>VAMIT – IT Infrastructure and AI Integration</title>
+  <meta name="description" content="VAMIT UG: IT infrastructure and AI integration for your business. We modernize IT and make data useful." />
   <link rel="canonical" href="https://vam-it.com/en/" />
   <link rel="alternate" hreflang="de" href="https://vam-it.com/" />
   <link rel="alternate" hreflang="en" href="https://vam-it.com/en/" />
@@ -13,9 +13,9 @@
   <meta property="og:site_name" content="VAMIT" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://vam-it.com/en/" />
-  <meta property="og:title" content="VAMIT – Cloud Infrastructure on AWS" />
-  <meta property="og:description" content="VAMIT UG: cloud infrastructure on AWS for growing companies." />
-  <meta property="og:image" content="https://vam-it.com/assets/og-en.png?v=2" />
+  <meta property="og:title" content="VAMIT – IT Infrastructure and AI Integration" />
+  <meta property="og:description" content="VAMIT UG: IT infrastructure and AI integration for your business. We modernize IT and make data useful." />
+  <meta property="og:image" content="https://vam-it.com/assets/og-en.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,7 +26,9 @@
   <meta name="theme-color" content="#0D1421" />
   <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <!-- Orefy and the team have their own pages; keeps old #orefy and #about links working -->
+  <script>var p = {'#orefy': 'orefy.html', '#about': 'about.html'}[location.hash]; if (p) location.replace(p + location.search);</script>
+  <link rel="stylesheet" href="../css/styles.css?v=24" />
   <script defer src="/js/lang.js"></script>
   <script defer src="/js/consent.js"></script>
   <script type="application/ld+json">
@@ -34,7 +36,7 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "VAMIT UG (haftungsbeschränkt)",
-    "description": "Cloud infrastructure on AWS for growing companies.",
+    "description": "IT infrastructure and AI integration for your business. We modernize IT and make data useful.",
     "url": "https://vam-it.com/en/",
     "email": "info@vam-it.com",
     "telephone": "+49 176 23204351",
@@ -60,10 +62,9 @@
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#services">Services</a></li>
-      <li><a href="#orefy">Orefy</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="orefy.html">Orefy</a></li>
+      <li><a href="about.html">About</a></li>
       <li><a class="nav-lang" href="../" lang="de" hreflang="de">DE</a></li>
-      <li><a class="nav-cta" href="#contact">Contact</a></li>
     </ul>
     <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
@@ -75,15 +76,14 @@
   <!-- HERO -->
   <div class="hero-wrap hero-wrap--full">
     <div class="hero hero--scene">
-      <p class="hero-eyebrow">Cloud infrastructure on AWS</p>
-      <h1><strong><span class="accent">Cloud</span> and infrastructure that just works.</strong></h1>
+      <p class="hero-eyebrow">Your IT partner from Germany</p>
+      <h1><strong><span class="accent">IT infrastructure</span> and <span class="accent">AI integration</span> for your business.</strong></h1>
       <p class="hero-sub hero-sub-full">
-        We build and run your cloud infrastructure on AWS: secure, automated and
-        maintainable. Built hands-on by experts.
+        We modernize IT and make data useful. Secure, automated and
+        with a personal point of contact.
       </p>
       <p class="hero-sub hero-sub-short">
-        We build and run your cloud on AWS: secure, automated and maintainable.
-        Built hands-on by experts.
+        We modernize IT and make data useful.
       </p>
       <div class="hero-actions">
         <a href="#contact" class="btn">Get in touch</a>
@@ -98,119 +98,70 @@
     </div>
   </div>
 
-  <!-- SERVICES -->
+  <!-- SERVICES: four problem cards in two pillars -->
   <div class="section-wrap" id="services">
     <div class="section-inner">
-      <p class="section-label">What we do</p>
-      <div class="split">
-        <div>
-          <h2>What we stand for. <strong>Cloud &amp; infrastructure on AWS.</strong></h2>
-          <p class="section-intro">
-            We focus on what we do best: lean, maintainable solutions that hold up
-            in everyday use and grow with your requirements.
-          </p>
+      <p class="section-label">What sets us apart.</p>
+      <div class="pillar">
+        <div class="pillar-head">
+          <div class="pillar-head-text">
+            <h3>Cloud infrastructure</h3>
+          </div>
+          <div class="pillar-scene" aria-hidden="true"><canvas data-scene="infra"></canvas></div>
         </div>
-        <div class="services-grid">
-          <div class="service-card">
-            <h3>Cloud &amp; Infrastructure</h3>
-            <p>A secure, automated platform on AWS: cloud migration, containerized applications, infrastructure as code, CI/CD, monitoring and security.</p>
+        <div class="services-grid services-grid--pair">
+          <article class="service-card">
+            <div class="service-head">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <h4>Too much time spent running your IT?</h4>
+            </div>
+            <p>We automate the operation of your infrastructure in the cloud. Your team gains time and is empowered to work with modern tools.</p>
+            <a class="service-link" href="orefy.html">Orefy will soon automate this path <span aria-hidden="true">&rarr;</span></a>
             <div class="service-tags">
-              <span class="tag">AWS</span><span class="tag">Containers</span><span class="tag">IaC</span><span class="tag">CI/CD</span>
+              <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Terraform</span><span class="tag">CI/CD</span>
             </div>
-          </div>
+          </article>
+          <article class="service-card">
+            <div class="service-head">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+              <h4>Held back by legacy systems?</h4>
+            </div>
+            <p>Old systems, knowledge in a few heads, a provider you cannot get away from: we clean it up. Afterwards your IT is back in your hands.</p>
+            <div class="service-tags">
+              <span class="tag">AWS</span><span class="tag">Migration</span><span class="tag">Cloud-native</span><span class="tag">Security</span>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- OREFY -->
-  <div class="section-wrap section-wrap--dark" id="orefy">
-    <div class="section-inner">
-      <p class="section-label">New from VAMIT</p>
-      <div class="split">
-        <div>
-          <img class="orefy-logo" src="../assets/orefy-logo-dark.svg" alt="Orefy" width="189" height="56" />
-          <span class="tag orefy-tag">Available from Q1 2027</span>
-          <h2>Take <strong>control of your cloud.</strong></h2>
-          <p class="section-intro">
-            From ClickOps to best-practice modular Infrastructure as Code, with Terraform or OpenTofu.
-          </p>
-          <div class="hero-actions orefy-actions">
-            <a href="mailto:info@orefy.cloud?subject=Orefy%20Early%20Access" class="btn btn-orefy">Request early access</a>
-            <a href="https://orefy.cloud/" target="_blank" rel="noopener" class="btn btn-ghost">Visit orefy.cloud <svg class="icon-ext" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="pillar">
+        <div class="pillar-head">
+          <div class="pillar-head-text">
+            <h3>AI integration</h3>
           </div>
-          <p class="orefy-mail">Or write to <a href="mailto:info@orefy.cloud?subject=Orefy%20Early%20Access">info@orefy.cloud</a></p>
+          <div class="pillar-scene" aria-hidden="true"><canvas data-scene="ai"></canvas></div>
         </div>
-
-        <!-- Product preview in HTML, so it stays sharp and readable on phones. Modeled on the demo on orefy.cloud. -->
-        <figure class="product-shot">
-          <div class="product-window" role="img" aria-label="Example view of Orefy: manually created cloud resources become Infrastructure as Code, the plan reports no changes.">
-            <div class="product-bar"><i></i><i></i><i></i><span>orefy · prod-eu</span></div>
-            <div class="product-panes">
-              <div class="product-pane">
-                <p class="product-head">Live environment</p>
-                <ul class="product-resources">
-                <li>vpc-0a3f91c2</li>
-                <li>subnet-private-a</li>
-                <li>prod-orders-db</li>
-                <li>alb-checkout</li>
-                <li>ecs-cluster-core</li>
-                <li>s3-media-uploads</li>
-                </ul>
-              </div>
-              <div class="product-pane">
-                <p class="product-head product-head--refined">Infrastructure as Code</p>
-<pre class="product-code"><b>module</b> "network" {
-  source = <em>"./modules/network"</em>
-  cidr   = <em>"10.20.0.0/16"</em>
-  azs    = local.azs
-}
-
-<small># plan: 0 to add, 0 to change</small></pre>
-              </div>
+        <div class="services-grid services-grid--pair">
+          <article class="service-card">
+            <div class="service-head">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v2"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l2.5 2.5"/></svg></span>
+              <h4>Unstructured data? Documents nobody can find?</h4>
             </div>
-            <div class="product-status"><span class="product-progress"></span>Verified · no drift</div>
-          </div>
-          <figcaption>Example view with demo data</figcaption>
-        </figure>
-      </div>
-
-      <ul class="check-list orefy-features">
-        <li>Discover what runs in your environment</li>
-        <li>Turn it into clean, modular Infrastructure as Code</li>
-        <li>Verify that nothing changed along the way</li>
-        <li>Scan for security and compliance gaps</li>
-        <li>Prepare your next move, including EU-sovereign clouds</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ABOUT: only facts that are also in impressum.html, keep both in sync -->
-  <div class="section-wrap" id="about">
-    <div class="section-inner">
-      <p class="section-label">About us</p>
-      <div class="split">
-        <div>
-          <h2>Based in Bocholt. <strong>Personally approachable.</strong></h2>
-          <p class="section-intro">
-            VAMIT is based in Bocholt, Germany, near the Dutch border. Your first point of
-            contact for projects and collaboration is Managing Director Veselin&nbsp;Kolev.
-          </p>
-        </div>
-        <div class="founder-card">
-          <div class="founder-head">
-            <div class="founder-avatar" aria-hidden="true">VK</div>
-            <div>
-              <h3>Veselin Kolev</h3>
-              <p class="founder-role">Managing Director</p>
+            <p>We set up an AI that knows you and your data. Your team and your customers simply ask a question and quickly get the right answer.</p>
+            <div class="service-tags">
+              <span class="tag">Knowledge base</span><span class="tag">AI assistant</span><span class="tag">AWS</span>
             </div>
-          </div>
-          <dl class="company-facts">
-            <div><dt>Company</dt><dd>VAMIT UG (haftungsbeschränkt)</dd></div>
-            <div><dt>Registered office</dt><dd>Petersfeldstraße&nbsp;16<br />46395&nbsp;Bocholt, Germany</dd></div>
-            <div><dt>Commercial register</dt><dd>Amtsgericht Coesfeld, HRB&nbsp;23796</dd></div>
-            <div><dt>VAT ID</dt><dd>DE462795245</dd></div>
-          </dl>
+          </article>
+          <article class="service-card">
+            <div class="service-head">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15v5M16.5 17.5h5"/></svg></span>
+              <h4>Does AI really contribute to your value creation?</h4>
+            </div>
+            <p>We integrate AI not just as an assistant but directly into your value chain. That gives your team time for what really matters.</p>
+            <div class="service-tags">
+              <span class="tag">Processes</span><span class="tag">Data preparation</span><span class="tag">AI</span>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -225,9 +176,9 @@
         honestly whether and how we can help.
       </p>
       <div class="hero-actions">
-        <a href="mailto:info@vam-it.com" class="btn">Write an email</a>
+        <a href="mailto:info@vam-it.com?subject=Enquiry%20via%20vam-it.com&amp;body=Hello%2C%0D%0A%0D%0AI%20am%20interested%20in%20your%20support%20with%3A%0D%0A%5B%20%5D%20Cloud%20infrastructure%0D%0A%5B%20%5D%20AI%20integration%0D%0A%0D%0ABriefly%2C%20what%20we%20need%3A%0D%0A%0D%0A%0D%0ACompany%3A%0D%0AContact%20person%3A%0D%0APhone%20%28optional%29%3A%0D%0A%0D%0ABest%20regards%0D%0A" class="btn">Write an email</a>
       </div>
-      <p class="cta-meta"><a href="mailto:info@vam-it.com">info@vam-it.com</a> · German &amp; English</p>
+      <p class="cta-meta"><a href="mailto:info@vam-it.com?subject=Enquiry%20via%20vam-it.com&amp;body=Hello%2C%0D%0A%0D%0AI%20am%20interested%20in%20your%20support%20with%3A%0D%0A%5B%20%5D%20Cloud%20infrastructure%0D%0A%5B%20%5D%20AI%20integration%0D%0A%0D%0ABriefly%2C%20what%20we%20need%3A%0D%0A%0D%0A%0D%0ACompany%3A%0D%0AContact%20person%3A%0D%0APhone%20%28optional%29%3A%0D%0A%0D%0ABest%20regards%0D%0A">info@vam-it.com</a> · German &amp; English</p>
     </div>
   </div>
 
@@ -241,14 +192,14 @@
           <img class="logo-mark" src="../assets/logo-mark.png" alt="" width="50" height="34" />
           <span class="logo-word">VAM<span class="accent">IT</span></span>
         </div>
-        <p class="footer-tagline">Cloud infrastructure on AWS for growing companies.</p>
+        <p class="footer-tagline">IT infrastructure and AI integration for your business.</p>
       </div>
       <div class="footer-col">
         <h3>Navigation</h3>
         <ul>
           <li><a href="#services">Services</a></li>
-          <li><a href="#orefy">Orefy</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="orefy.html">Orefy</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="../" lang="de" hreflang="de">Deutsche Seite</a></li>
         </ul>
       </div>
@@ -268,6 +219,7 @@
 
   <script src="../js/nav.js"></script>
   <script defer src="../js/hero-scene.js"></script>
+  <script defer src="../js/pillar-scenes.js?v=2"></script>
   <script defer src="/js/conversions.js"></script>
 </body>
 </html>

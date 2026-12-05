@@ -18,7 +18,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 /* ── "Pragmatic Cyber" design tokens ───────
-   Dark-section roles (nav, hero, cta-band, section-wrap--dark, footer):
+   Dark-section roles (nav, hero, section-wrap--dark, footer):
      --ink (bg), --panel (card/surface), --border-dark (outline),
      --on-dark (primary text), --muted-dark (secondary text), --cyan (accent)
    Light-section roles (default section-wrap, cards, legal pages):
@@ -80,7 +80,7 @@ p, li { text-wrap: pretty; }
 a, button { -webkit-tap-highlight-color: rgba(0,245,255,0.15); }
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 nav :focus-visible, .hero :focus-visible, .section-wrap--dark :focus-visible,
-.cta-band :focus-visible, footer :focus-visible { outline-color: var(--cyan); }
+footer :focus-visible { outline-color: var(--cyan); }
 
 /* ── NAV ─────────────────────────────────── */
 nav {
@@ -91,7 +91,8 @@ nav {
   justify-content: space-between;
   align-items: center;
   height: var(--nav-h);
-  padding: 0 var(--gutter);
+  /* logo and links line up with the 1100px content column below */
+  padding: 0 max(var(--gutter), calc((100% - 1100px) / 2));
   background: var(--ink);
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
@@ -155,6 +156,19 @@ nav {
 }
 
 .nav-links a.nav-cta:hover { background: var(--on-dark); }
+
+/* Desktop: logo left, the three page links centred on the bar, language switch right.
+   The list is dissolved (display: contents) so its items can sit in the nav grid. */
+@media (min-width: 769px) {
+  nav {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, auto) 1fr;
+    column-gap: 1.5rem;
+  }
+  .nav-links { display: contents; }
+  .nav-links > li:last-child { grid-column: 5; justify-self: end; margin-right: -0.65rem; }
+  .nav-burger { display: none; }
+}
 
 .nav-lang {
   font-family: 'Inter', sans-serif;
@@ -395,6 +409,7 @@ h2 strong { font-weight: 700; }
 }
 
 .section-wrap--dark .section-intro { color: var(--muted-dark); }
+.section-intro--wide { max-width: 80ch; }
 
 /* ── TWO-COLUMN SECTIONS ─────────────────── */
 .split {
@@ -421,7 +436,8 @@ h2 strong { font-weight: 700; }
   background: #fff;
   padding: 2.25rem;
   transition: background 0.2s;
-  display: block;
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
   color: inherit;
 }
@@ -436,7 +452,37 @@ h2 strong { font-weight: 700; }
   margin-bottom: 1.25rem;
 }
 
-.service-card h3 {
+.service-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.service-card .service-head h4 { margin-bottom: 0; line-height: 1.3; }
+
+.service-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 10px;
+  background: var(--cyan-l);
+  color: var(--teal);
+}
+.service-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.service-card h3,
+.service-card h4 {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
@@ -450,8 +496,124 @@ h2 strong { font-weight: 700; }
   line-height: 1.7;
 }
 
-.service-tags {
+/* Two pillars (Infrastruktur, KI-Integration), each a heading and a row of cards */
+:is(#leistungen, #services) .split { align-items: end; margin-bottom: 3.5rem; }
+:is(#leistungen, #services) .split h2 { margin-bottom: 0; }
+
+.pillar + .pillar { margin-top: 3.5rem; }
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Small animated accent next to each pillar heading (js/pillar-scenes.js).
+   No tile: the scene sits directly on the light background. */
+.pillar-scene {
+  order: -1; /* left of the heading */
+  flex: 0 0 auto;
+  width: 15rem;
+  height: 8.5rem;
+}
+.pillar-scene canvas { display: block; width: 100%; height: 100%; }
+
+.pillar-head h3 {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pillar-head p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+
+.services-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Reference inside a card: the client's gain first, the starting point last */
+.ref {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  container-type: inline-size;
+}
+
+.service-card .ref-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.4rem;
+}
+
+.service-card .ref-result {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 1.1rem;
+}
+
+.ref-gains {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1.25rem;
+}
+
+.ref-gains li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* teal disc with a white tick */
+.ref-gains li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;
+}
+
+.service-card .ref-context {
   margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@container (max-width: 380px) {
+  .ref-gains { grid-template-columns: minmax(0, 1fr); }
+}
+
+.service-link {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--teal);
+  text-decoration: none;
+}
+.service-link:hover { text-decoration: underline; }
+
+.service-tags {
+  margin-top: auto;
+  padding-top: 1.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -520,6 +682,62 @@ h2 strong { font-weight: 700; }
 
 .section-wrap--dark .step-card p { color: var(--muted-dark); }
 
+.steps-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2rem; }
+.steps-grid--4 .step-card { background: #fff; }
+.step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.step-head .step-num { margin-bottom: 0; }
+@media (max-width: 900px) { .steps-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.section-label--spaced { margin-top: 4.5rem; }
+
+/* Timeline on ueber-uns.html / about.html (dark section) */
+.timeline {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-dark);
+}
+.timeline li { position: relative; }
+.timeline li::before {
+  content: '';
+  position: absolute;
+  top: calc(-1.5rem - 5px);
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+.timeline-year {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+}
+.timeline p { color: var(--muted-dark); font-size: 0.95rem; line-height: 1.6; }
+@media (max-width: 768px) {
+  .timeline { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; border-top: 0; padding-top: 0; border-left: 1px solid var(--border-dark); padding-left: 1.25rem; }
+  .timeline li::before { top: 0.2rem; left: calc(-1.25rem - 5px); }
+}
+
+/* Zwei helle Sektionen direkt hintereinander: Abstand nur einmal, nicht doppelt */
+.section-wrap.section-wrap--follow { padding-top: 0; }
+.section-wrap--page:has(+ .section-wrap--follow) { padding-bottom: 4rem; }
+
+/* DRAFT marker: placeholder content that still needs real text before going live */
+.draft { outline: 1px dashed var(--orefy); outline-offset: 4px; border-radius: 2px; }
+
 /* ── CHECKLIST ───────────────────────────── */
 .check-list {
   list-style: none;
@@ -543,6 +761,12 @@ h2 strong { font-weight: 700; }
 }
 
 /* ── OREFY TEASER ────────────────────────── */
+/* Eigene Seite (orefy.html): die Sektion beginnt direkt unter der fixen Nav */
+.section-wrap--page { padding-top: calc(var(--nav-h) + 4.5rem); }
+.orefy-title { font-size: clamp(2.2rem, 4.5vw, 3.4rem); max-width: none; margin-bottom: 1rem; }
+/* h1 inside a light section (ueber-uns.html / about.html) */
+.page-title { color: var(--ink); font-size: clamp(2.2rem, 4.5vw, 3.4rem); max-width: none; margin-bottom: 1rem; }
+
 .orefy-logo { display: block; width: auto; height: 56px; margin-bottom: 2rem; }
 
 .orefy-tag {
@@ -641,6 +865,7 @@ h2 strong { font-weight: 700; }
 }
 .orefy-features li { padding: 1.5rem 1.25rem 0 1.75rem; font-size: 0.875rem; }
 .orefy-features li::before { color: var(--orefy); }
+.orefy-features li strong { display: block; margin-bottom: 0.2rem; color: var(--on-dark); font-weight: 600; }
 
 /* ── FAQ ─────────────────────────────────── */
 .faq-item {
@@ -708,6 +933,32 @@ h2 strong { font-weight: 700; }
   text-transform: uppercase;
   color: var(--teal);
 }
+
+/* Team photo and names on ueber-uns.html / about.html */
+.team-photo { margin: 0 0 1.5rem; }
+.team-photo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.team-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.team-member { flex-direction: column; align-items: flex-start; }
+.team-bio { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); line-height: 1.55; }
+.team-member strong { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.3; }
+.team-list:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .team-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .team-list { grid-template-columns: minmax(0, 1fr); } }
 
 .company-facts > div {
   display: grid;
@@ -804,33 +1055,34 @@ h2 strong { font-weight: 700; }
 
 .app-link:hover { color: var(--teal); }
 
-/* ── CTA BAND ────────────────────────────── */
+/* ── CTA BAND (light) ────────────────────── */
+/* Same paper background as "Über uns" above; the thin line separates them. */
 .cta-band {
-  background:
-    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1.4px, transparent 0) 0 0/28px 28px,
-    var(--panel);
-  color: var(--on-dark);
-  border-top: 1px solid var(--border-dark);
-  border-bottom: 1px solid var(--border-dark);
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
   padding: 5.5rem var(--gutter);
   text-align: center;
 }
 
 .cta-band-inner { max-width: 720px; margin: 0 auto; }
 
-.cta-band h2 { color: var(--on-dark); margin-bottom: 1.25rem; }
+.cta-band h2 { color: var(--ink); margin-bottom: 1.25rem; }
 
 .cta-band p {
-  color: var(--muted-dark);
+  color: var(--muted);
   margin-bottom: 2.5rem;
   font-size: 1.05rem;
   line-height: 1.7;
 }
 
 .cta-band .hero-actions { justify-content: center; }
+/* Cyan fill is too faint on white: dark button, teal on hover */
+.cta-band .btn { background: var(--ink); color: #fff; }
+.cta-band .btn:hover { background: var(--teal); }
 
 .cta-meta {
-  color: var(--muted-dark);
+  color: var(--muted);
 }
 
 /* .cta-band p would otherwise win on size and spacing */
@@ -840,7 +1092,7 @@ h2 strong { font-weight: 700; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--on-dark);
+  color: var(--ink);
   text-underline-offset: 4px;
 }
 
@@ -1084,6 +1336,8 @@ footer {
   .hero-sub-short { display: block; }
 
   .section-wrap, .cta-band { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .section-wrap--page { padding-top: calc(var(--nav-h) + 2rem); }
+  .orefy-title, .page-title { font-size: clamp(1.75rem, 8vw, 2.4rem); }
   .section-label { margin-bottom: 1.5rem; }
   .section-intro { font-size: 1rem; line-height: 1.65; }
   .cta-band p { font-size: 1rem; margin-bottom: 1.75rem; }
@@ -1091,6 +1345,10 @@ footer {
   .commit-strip { margin-top: 2rem; padding-top: 1.25rem; }
   .commit-strip { grid-template-columns: 1fr 1fr; }
   .services-grid { grid-template-columns: 1fr; }
+  :is(#leistungen, #services) .split { margin-bottom: 2.5rem; }
+  .pillar + .pillar { margin-top: 2.5rem; }
+  .pillar-head h3 { font-size: 1.4rem; }
+  .pillar-scene { width: 10.5rem; height: 6.5rem; }
   .app-grid { flex-direction: column; align-items: flex-start; gap: 2rem; }
 
   footer { padding-top: 2.5rem; }
@@ -1104,6 +1362,8 @@ footer {
   .hero-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; }
   .commit-strip { grid-template-columns: 1fr; gap: 1.5rem; }
   .service-card { padding: 1.5rem; }
+  .ref { padding: 1.15rem; }
+  .service-card .ref-result { font-size: 1.25rem; }
   .founder-card { padding: 1.5rem 1.5rem 0.75rem; }
   .company-facts > div { grid-template-columns: minmax(0, 1fr); }
   .product-resources { grid-template-columns: minmax(0, 1fr); }
